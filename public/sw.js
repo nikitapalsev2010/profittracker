@@ -1,5 +1,5 @@
 /* Profit Tracker service worker: кэш оболочки и офлайн-заглушка. */
-const CACHE = 'profit-tracker-v14'
+const CACHE = 'profit-tracker-v15'
 const SHELL = [
   './',
   './index.html',

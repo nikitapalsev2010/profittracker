@@ -3,7 +3,6 @@ import { Bell, Search, LogOut } from 'lucide-react'
 import type { Page } from './types'
 import { useAuth } from '../state/AuthContext'
 import YandexLogo from './ui/yandex-logo'
-import BrandMark from './ui/brand-mark'
 
 export default function Header({ page }: { page: Page }) {
   const { user, openModal, logout } = useAuth()
@@ -27,9 +26,7 @@ export default function Header({ page }: { page: Page }) {
         : 'bg-[var(--cb-glass)] backdrop-blur-md border-[var(--cb-line)]'
     }`}>
       <div className="flex min-w-0 items-center gap-2.5">
-        <span className="grid h-9 w-9 flex-none place-items-center rounded-xl bg-[var(--cb-primary-soft)] text-[var(--cb-primary)]">
-          <BrandMark className="h-[22px] w-[22px]" />
-        </span>
+        <img src="/logo-badge.png" alt="" className="h-[38px] w-[38px] flex-none rounded-xl object-contain" />
         <h1 className="heading truncate text-[17px] font-extrabold sm:text-[20px]">Profit Tracker</h1>
       </div>
 
