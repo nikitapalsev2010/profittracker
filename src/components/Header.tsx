@@ -3,14 +3,7 @@ import { Bell, Search, LogOut } from 'lucide-react'
 import type { Page } from './types'
 import { useAuth } from '../state/AuthContext'
 import YandexLogo from './ui/yandex-logo'
-
-const titles: Record<Page, string> = {
-  dashboard: 'Обзор',
-  products: 'Товары',
-  calculator: 'Калькулятор прибыли',
-  users: 'Пользователи',
-  profile: 'Личный кабинет',
-}
+import BrandMark from './ui/brand-mark'
 
 export default function Header({ page }: { page: Page }) {
   const { user, openModal, logout } = useAuth()
@@ -33,11 +26,11 @@ export default function Header({ page }: { page: Page }) {
         ? 'bg-[var(--cb-glass-2)] backdrop-blur-2xl shadow-[0_10px_30px_-12px_rgba(0,0,0,.85)] border-[var(--cb-line-2)]'
         : 'bg-[var(--cb-glass)] backdrop-blur-md border-[var(--cb-line)]'
     }`}>
-      <div className="min-w-0">
-        <div className="flex items-center gap-1.5 text-[11px] text-[var(--cb-faint)] font-medium">
-          <span>ProfitTracker</span><span>/</span><span className="text-[var(--cb-muted)]">{titles[page]}</span>
-        </div>
-        <h1 className="heading text-[16px] sm:text-[18px] font-extrabold tracking-tight truncate">{titles[page]}</h1>
+      <div className="flex min-w-0 items-center gap-2.5">
+        <span className="grid h-9 w-9 flex-none place-items-center rounded-xl bg-[var(--cb-primary-soft)] text-[var(--cb-primary)]">
+          <BrandMark className="h-[22px] w-[22px]" />
+        </span>
+        <h1 className="heading truncate text-[17px] font-extrabold sm:text-[20px]">Profit Tracker</h1>
       </div>
 
       <div className="ml-auto flex items-center gap-2 sm:gap-4">
