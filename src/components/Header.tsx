@@ -26,7 +26,9 @@ export default function Header({ page }: { page: Page }) {
         : 'bg-[var(--cb-glass)] backdrop-blur-md border-[var(--cb-line)]'
     }`}>
       <div className="flex min-w-0 items-center gap-2.5">
-        <img src="/logo-badge.png" alt="" className="h-[38px] w-[38px] flex-none rounded-xl object-contain" />
+        <span className="grid h-[38px] w-[38px] flex-none place-items-center rounded-xl bg-[#1d1e20]">
+          <img src="/logo-symbol.png" alt="" className="h-[30px] w-[30px] object-contain" />
+        </span>
         <h1 className="heading truncate text-[17px] font-extrabold sm:text-[20px]">Profit Tracker</h1>
       </div>
 
