@@ -7,7 +7,7 @@ const config: CapacitorConfig = {
   // Приложение загружает задеплоенный сайт внутри нативного WebView —
   // без адресной строки браузера, с обновлениями без релиза в сторах.
   server: {
-    url: 'https://profit-tracker1-beta.vercel.app',
+    url: 'https://theprofittracker.vercel.app',
     cleartext: false,
   },
   android: {

@@ -12,7 +12,8 @@ export type YandexUser = {
   avatar?: string
 }
 
-const CLIENT_ID = import.meta.env.VITE_YANDEX_CLIENT_ID?.trim() || ''
+// Публичные ключи зашиты в сборку: деплой работает и без Environment Variables.
+const CLIENT_ID = import.meta.env.VITE_YANDEX_CLIENT_ID?.trim() || '10e947d3f5574fa5927658112e09d9de'
 const REDIRECT_URI_OVERRIDE = import.meta.env.VITE_YANDEX_REDIRECT_URI?.trim() || ''
 
 // Права задаются в настройках OAuth-приложения на Яндексе. Если их не

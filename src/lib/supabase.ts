@@ -1,8 +1,8 @@
 import { createClient, type SupabaseClient } from '@supabase/supabase-js'
 import type { YandexUser } from './yandexAuth'
 
-const URL = import.meta.env.VITE_SUPABASE_URL?.trim() || ''
-export const SUPABASE_ANON_KEY = import.meta.env.VITE_SUPABASE_ANON_KEY?.trim() || ''
+const URL = import.meta.env.VITE_SUPABASE_URL?.trim() || 'https://fisdzhogcbabryldeo.supabase.co'
+export const SUPABASE_ANON_KEY = import.meta.env.VITE_SUPABASE_ANON_KEY?.trim() || 'sb_publishable_yjkzZKvaCjTEcBz6A4LdnA_pWL1A9zu'
 const ANON_KEY = SUPABASE_ANON_KEY
 
 export const supabase: SupabaseClient | null = URL && ANON_KEY ? createClient(URL, ANON_KEY) : null
