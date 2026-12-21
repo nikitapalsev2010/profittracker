@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img" aria-label="Иллюстрация аналитики прибыли Profit Tracker">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f6fcf8"/>
+      <stop offset="0.55" stop-color="#eaf7f0"/>
+      <stop offset="1" stop-color="#dff1e7"/>
+    </linearGradient>
+    <linearGradient id="green" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#00a340"/>
+      <stop offset="1" stop-color="#4ce08a"/>
+    </linearGradient>
+    <linearGradient id="area" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#00a340" stop-opacity="0.30"/>
+      <stop offset="1" stop-color="#00a340" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="purple" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#7c6bf5"/>
+      <stop offset="1" stop-color="#a99cfb"/>
+    </linearGradient>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="22" stdDeviation="26" flood-color="#0b3b25" flood-opacity="0.12"/>
+    </filter>
+    <filter id="softshadow" x="-40%" y="-40%" width="180%" height="180%">
+      <feDropShadow dx="0" dy="12" stdDeviation="16" flood-color="#0b3b25" flood-opacity="0.10"/>
+    </filter>
+  </defs>
+
+  <rect width="1600" height="900" fill="url(#bg)"/>
+  <circle cx="1380" cy="60" r="230" fill="#d2ecdd" opacity="0.55"/>
+  <circle cx="180" cy="830" r="200" fill="#d9f0e3" opacity="0.5"/>
+  <circle cx="760" cy="120" r="90" fill="#e4f4ea" opacity="0.8"/>
+
+  <!-- negative space on the left; floating small cards -->
+  <g filter="url(#softshadow)">
+    <rect x="120" y="210" width="264" height="116" rx="22" fill="#ffffff"/>
+    <rect x="146" y="238" width="44" height="44" rx="13" fill="#e7f7ee"/>
+    <path d="M157 272 l10-12 8 7 12-16" fill="none" stroke="#00a340" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="206" y="246" width="120" height="10" rx="5" fill="#dfe6ec"/>
+    <rect x="206" y="268" width="86" height="16" rx="7" fill="#c3d0d9"/>
+    <rect x="146" y="294" width="190" height="8" rx="4" fill="#eef2f5"/>
+  </g>
+
+  <g filter="url(#softshadow)">
+    <rect x="86" y="470" width="300" height="132" rx="22" fill="#0d2b1c"/>
+    <rect x="116" y="500" width="96" height="10" rx="5" fill="#4b7a60" opacity="0.7"/>
+    <text x="116" y="552" font-family="Arial, sans-serif" font-size="40" font-weight="700" fill="#ffffff">+24,8%</text>
+    <rect x="116" y="572" width="150" height="8" rx="4" fill="#3f6b52" opacity="0.7"/>
+    <path d="M300 566 q22-34 44-14 t46-30" fill="none" stroke="#4ce08a" stroke-width="5" stroke-linecap="round"/>
+  </g>
+
+  <!-- main dashboard card -->
+  <g filter="url(#shadow)">
+    <rect x="660" y="120" width="790" height="560" rx="30" fill="#ffffff"/>
+    <rect x="700" y="164" width="190" height="12" rx="6" fill="#dfe6ec"/>
+    <rect x="700" y="188" width="118" height="9" rx="4.5" fill="#edf1f4"/>
+
+    <!-- three mini KPI tiles -->
+    <g>
+      <rect x="700" y="224" width="222" height="96" rx="16" fill="#f6faf8" stroke="#eaf0ed"/>
+      <rect x="722" y="246" width="60" height="8" rx="4" fill="#d5e0da"/>
+      <rect x="722" y="266" width="112" height="16" rx="7" fill="#00a340" opacity="0.82"/>
+      <path d="M782 302 q18-16 34-6 t30-14" fill="none" stroke="#00a340" stroke-width="3.5" stroke-linecap="round"/>
+
+      <rect x="940" y="224" width="222" height="96" rx="16" fill="#f6faf8" stroke="#eaf0ed"/>
+      <rect x="962" y="246" width="72" height="8" rx="4" fill="#d5e0da"/>
+      <rect x="962" y="266" width="94" height="16" rx="7" fill="#7c6bf5" opacity="0.85"/>
+      <path d="M1022 302 q18-10 34 2 t30-18" fill="none" stroke="#7c6bf5" stroke-width="3.5" stroke-linecap="round"/>
+
+      <rect x="1180" y="224" width="222" height="96" rx="16" fill="#f6faf8" stroke="#eaf0ed"/>
+      <rect x="1202" y="246" width="54" height="8" rx="4" fill="#d5e0da"/>
+      <rect x="1202" y="266" width="104" height="16" rx="7" fill="#f5a623" opacity="0.85"/>
+      <path d="M1262 302 q18-20 34-4 t30-12" fill="none" stroke="#f5a623" stroke-width="3.5" stroke-linecap="round"/>
+    </g>
+
+    <!-- chart -->
+    <g>
+      <rect x="700" y="344" width="702" height="300" rx="18" fill="#ffffff" stroke="#edf1f4"/>
+      <g stroke="#eef2f5" stroke-width="1.5">
+        <line x1="736" y1="392" x2="1366" y2="392"/>
+        <line x1="736" y1="446" x2="1366" y2="446"/>
+        <line x1="736" y1="500" x2="1366" y2="500"/>
+        <line x1="736" y1="554" x2="1366" y2="554"/>
+        <line x1="736" y1="608" x2="1366" y2="608"/>
+      </g>
+      <path d="M736 596 C790 580 820 590 860 560 S940 520 990 536 S1080 470 1130 486 S1220 430 1270 440 S1340 392 1366 380 L1366 610 L736 610 Z" fill="url(#area)"/>
+      <path d="M736 596 C790 580 820 590 860 560 S940 520 990 536 S1080 470 1130 486 S1220 430 1270 440 S1340 392 1366 380" fill="none" stroke="url(#green)" stroke-width="5" stroke-linecap="round"/>
+      <path d="M736 600 C800 596 830 576 880 584 S960 560 1010 568 S1100 540 1150 548 S1240 520 1290 526 S1340 500 1366 496" fill="none" stroke="url(#purple)" stroke-width="4" stroke-linecap="round" opacity="0.9"/>
+      <circle cx="1270" cy="440" r="8" fill="#ffffff" stroke="#00a340" stroke-width="4"/>
+    </g>
+  </g>
+
+  <!-- floating donut card -->
+  <g filter="url(#softshadow)">
+    <rect x="980" y="628" width="330" height="182" rx="24" fill="#ffffff"/>
+    <rect x="1010" y="654" width="120" height="10" rx="5" fill="#dfe6ec"/>
+    <circle cx="1078" cy="726" r="48" fill="none" stroke="#eef2f5" stroke-width="20"/>
+    <path d="M1078 678 a48 48 0 0 1 41 72" fill="none" stroke="#00a340" stroke-width="20" stroke-linecap="round"/>
+    <path d="M1119 750 a48 48 0 0 1-42-23" fill="none" stroke="#7c6bf5" stroke-width="20" stroke-linecap="round"/>
+    <rect x="1156" y="692" width="112" height="9" rx="4.5" fill="#dfe6ec"/>
+    <rect x="1156" y="714" width="88" height="9" rx="4.5" fill="#e8edf1"/>
+    <rect x="1156" y="736" width="102" height="9" rx="4.5" fill="#e8edf1"/>
+    <rect x="1156" y="758" width="70" height="9" rx="4.5" fill="#e8edf1"/>
+  </g>
+
+  <!-- floating growth badge -->
+  <g filter="url(#softshadow)">
+    <rect x="480" y="700" width="230" height="86" rx="20" fill="#ffffff"/>
+    <circle cx="524" cy="743" r="20" fill="#e7f7ee"/>
+    <path d="M515 748 l8-10 6 6 9-12" fill="none" stroke="#00a340" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="558" y="726" width="112" height="10" rx="5" fill="#dfe6ec"/>
+    <rect x="558" y="748" width="76" height="9" rx="4.5" fill="#e8edf1"/>
+  </g>
+</svg>

@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Profit Tracker</string>
+    <string name="title_activity_main">Profit Tracker</string>
+    <string name="package_name">com.profittracker.app</string>
+    <string name="custom_url_scheme">com.profittracker.app</string>
+</resources>

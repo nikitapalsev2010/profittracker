@@ -1,0 +1,8 @@
+{
+  "rewrites": [
+    {
+      "source": "/api/avito-competitors",
+      "destination": "https://fisdzhogcbabryldeo.supabase.co/functions/v1/avito-competitors"
+    }
+  ]
+}
