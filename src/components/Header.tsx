@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react'
 import { Bell, Search, LogOut } from 'lucide-react'
 import type { Page } from './types'
 import { useAuth } from '../state/AuthContext'
@@ -13,9 +14,25 @@ const titles: Record<Page, string> = {
 
 export default function Header({ page }: { page: Page }) {
   const { user, openModal, logout } = useAuth()
+  const [scrolled, setScrolled] = useState(false)
+
+  useEffect(() => {
+    const onScroll = () => {
+      const main = document.querySelector('main')
+      setScrolled(window.scrollY > 8 || (main?.scrollTop ?? 0) > 8)
+    }
+    // capture: ловим и скролл окна, и скролл внутренней области main
+    window.addEventListener('scroll', onScroll, true)
+    onScroll()
+    return () => window.removeEventListener('scroll', onScroll, true)
+  }, [page])
 
   return (
-    <header className="sticky top-0 z-20 h-[64px] sm:h-[74px] bg-[var(--cb-glass)] backdrop-blur-md border-b border-[var(--cb-line)] flex items-center gap-3 px-4 sm:gap-4 sm:px-8 overflow-hidden">
+    <header className={`sticky top-0 z-20 h-[64px] sm:h-[74px] flex items-center gap-3 px-4 sm:gap-4 sm:px-8 overflow-hidden border-b transition-[background-color,backdrop-filter,box-shadow,border-color] duration-300 ${
+      scrolled
+        ? 'bg-[var(--cb-glass-2)] backdrop-blur-2xl shadow-[0_10px_30px_-12px_rgba(0,0,0,.85)] border-[var(--cb-line-2)]'
+        : 'bg-[var(--cb-glass)] backdrop-blur-md border-[var(--cb-line)]'
+    }`}>
       <div className="min-w-0">
         <div className="flex items-center gap-1.5 text-[11px] text-[var(--cb-faint)] font-medium">
           <span>ProfitTracker</span><span>/</span><span className="text-[var(--cb-muted)]">{titles[page]}</span>

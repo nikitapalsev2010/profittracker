@@ -128,7 +128,7 @@ export const STYLE = `
   --cb-heat-0:#18181b;--cb-heat-1:#27272a;--cb-heat-2:#3f3f46;--cb-heat-3:#71717a;--cb-heat-4:#ffffff;
   --cb-up:#86efac;--cb-up-soft:rgba(134,239,172,.12);--cb-down:#fca5a5;--cb-down-soft:rgba(252,165,165,.12);
   color-scheme:dark;color:var(--cb-text);background:transparent;
-  font-family:'Space Grotesk','Urbanist','Avenir Next',ui-sans-serif,system-ui,sans-serif;
+  font-family:'Manrope',ui-sans-serif,system-ui,sans-serif;
   font-size:14px;font-weight:500;line-height:1.45;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased;
 }
 .cb[data-theme="dark"]{
