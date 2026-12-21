@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react'
 import { Plus, Trash2, Package, Truck, TrendingUp, Info } from 'lucide-react'
-import { money, pct } from '../lib/format'
+import { money } from '../lib/format'
 
 type Item = { id: number; name: string; buy: number; sell: number; qty: number }
 
@@ -35,7 +35,6 @@ export default function Calculator() {
   const revenue = rows.reduce((s, r) => s + r.revenue, 0)
   const cost = rows.reduce((s, r) => s + r.cost, 0)
   const profit = revenue - cost - delivery
-  const margin = revenue > 0 ? (profit / revenue) * 100 : 0
 
   const update = (id: number, key: keyof Item, value: number | string) =>
     setItems(prev => prev.map(it => it.id === id ? { ...it, [key]: value } : it))
@@ -116,8 +115,8 @@ export default function Calculator() {
                   <p className="text-[18px] font-extrabold mt-1">{money(revenue)}</p>
                 </div>
                 <div className="rounded-xl bg-white/10 p-3">
-                  <div className="text-[10.5px] text-white/55">Маржа</div>
-                  <p className="text-[18px] font-extrabold mt-1">{pct(margin)}</p>
+                  <div className="text-[10.5px] text-white/55">Прибыль с товара</div>
+                  <p className="text-[18px] font-extrabold mt-1">{money(items.reduce((s, i) => s + i.qty, 0) > 0 ? profit / items.reduce((s, i) => s + i.qty, 0) : 0)}</p>
                 </div>
               </div>
             </div>

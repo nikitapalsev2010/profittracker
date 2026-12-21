@@ -52,32 +52,6 @@ export async function recordSignIn(user: YandexUser): Promise<void> {
   }
 }
 
-/** Загружает файл аватарки в Supabase Storage и возвращает публичный URL. */
-export async function uploadAvatar(userId: string, file: File): Promise<string> {
-  if (!supabase) throw new Error('Supabase не настроен')
-
-  const ext = (file.name.split('.').pop() || 'jpg').toLowerCase().replace(/[^a-z0-9]/g, '') || 'jpg'
-  const path = `${userId}-${Date.now()}.${ext}`
-
-  const { error } = await supabase.storage
-    .from('avatars')
-    .upload(path, file, { contentType: file.type, cacheControl: '3600', upsert: true })
-  if (error) throw new Error(error.message)
-
-  const { data } = supabase.storage.from('avatars').getPublicUrl(path)
-  return data.publicUrl
-}
-
-/** Сохраняет URL аватарки в профиле пользователя. */
-export async function updateAvatarUrl(userId: string, url: string): Promise<void> {
-  if (!supabase) return
-  const { error } = await supabase
-    .from('yandex_users')
-    .update({ avatar: url })
-    .eq('yandex_id', userId)
-  if (error) throw new Error(error.message)
-}
-
 export async function fetchUsers(): Promise<DbUser[]> {
   if (!supabase) return []
   const { data, error } = await supabase

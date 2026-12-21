@@ -17,7 +17,6 @@ type AuthContextValue = {
   closeModal: () => void
   login: () => void
   logout: () => void
-  updateAvatar: (url: string) => void
 }
 
 const AuthContext = createContext<AuthContextValue | null>(null)
@@ -86,21 +85,12 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     sessionStorage.removeItem(SIGNIN_FLAG)
   }
 
-  const updateAvatar = (url: string) => {
-    setUser(prev => {
-      if (!prev) return prev
-      const next = { ...prev, avatar: url }
-      saveUser(next)
-      return next
-    })
-  }
-
   return (
     <AuthContext.Provider value={{
       user, status, error, configured, modalOpen,
       openModal: () => setModalOpen(true),
       closeModal: () => { setModalOpen(false); setError(null) },
-      login, logout, updateAvatar,
+      login, logout,
     }}>
       {children}
     </AuthContext.Provider>

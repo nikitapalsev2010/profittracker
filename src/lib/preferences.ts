@@ -1,11 +1,9 @@
 /** Настройки пользователя, хранящиеся в браузере (денные не передаются на сервер). */
 
-export type MarginSettings = { enabled: boolean; threshold: number }
-const MARGIN_KEY = 'pt_margin_settings'
 const API_KEY = 'pt_api_key'
 const METRICS_KEY = 'pt_custom_metrics'
 
-export const DEFAULT_METRICS = ['sku', 'name', 'price', 'sold', 'revenue', 'profit', 'margin']
+export const DEFAULT_METRICS = ['sku', 'name', 'price', 'sold', 'revenue', 'profit']
 
 const read = <T>(key: string, fallback: T): T => {
   try {
@@ -17,9 +15,6 @@ const read = <T>(key: string, fallback: T): T => {
 }
 
 const write = (key: string, value: unknown) => localStorage.setItem(key, JSON.stringify(value))
-
-export const loadMargin = () => read<MarginSettings>(MARGIN_KEY, { enabled: false, threshold: 12 })
-export const saveMargin = (v: MarginSettings) => write(MARGIN_KEY, v)
 
 export const loadApiKey = () => {
   const raw = localStorage.getItem(API_KEY)

@@ -1,24 +1,21 @@
 import { useMemo, useState } from 'react'
 import {
-  Search, Plus, X, ArrowUpDown, Package, CircleCheck, PauseCircle, TrendingUp,
-  AlertTriangle, Filter, Trash2, PackageOpen, Download, Bell,
+  Search, Plus, X, ArrowUpDown, Package, CircleCheck, PauseCircle,
+  Filter, Trash2, PackageOpen, Download, Bell,
   FileText, Store,
 } from 'lucide-react'
 import { productResult } from '../data/mockData'
 import { useApp } from '../state/AppState'
-import { money, num, pct } from '../lib/format'
+import { money, num } from '../lib/format'
 import { supabase, SUPABASE_ANON_KEY } from '../lib/supabase'
-import {
-  loadMargin, loadMetrics, saveMetrics,
-  DEFAULT_METRICS, type MarginSettings,
-} from '../lib/preferences'
+import { loadMetrics, saveMetrics, DEFAULT_METRICS } from '../lib/preferences'
 
-type SortKey = 'name' | 'price' | 'sold' | 'revenue' | 'profit' | 'margin'
-type FilterMode = 'all' | 'active' | 'paused' | 'low'
+type SortKey = 'name' | 'price' | 'sold' | 'revenue' | 'profit'
+type FilterMode = 'all' | 'active' | 'paused'
 
 const METRIC_LABELS: Record<string, string> = {
   sku: 'Артикул', name: 'Название', category: 'Категория', price: 'Цена',
-  cost: 'Себестоимость', sold: 'Продано', revenue: 'Выручка', profit: 'Прибыль', margin: 'Маржа',
+  cost: 'Себестоимость', sold: 'Продано', revenue: 'Выручка', profit: 'Прибыль',
 }
 
 type Competitor = { image: string; title: string; url: string }
@@ -67,7 +64,6 @@ export default function Products() {
   const [modal, setModal] = useState(false)
   const [reportModal, setReportModal] = useState(false)
   const [notice, setNotice] = useState<string | null>(null)
-  const [marginSettings] = useState<MarginSettings>(loadMargin)
   const [metrics, setMetrics] = useState<string[]>(loadMetrics)
   const [competitorQuery, setCompetitorQuery] = useState('')
   const [competitors, setCompetitors] = useState<Competitor[]>([])
@@ -77,7 +73,6 @@ export default function Products() {
   const [form, setForm] = useState({ name: '', category: '', price: '', cost: '', commissionPct: '0', delivery: '', ads: '0', sold: '' })
 
   const enriched = useMemo(() => products.map(p => ({ p, r: productResult(p) })), [products])
-  const lowCount = enriched.filter(x => x.r.margin < marginSettings.threshold).length
   const activeCount = products.filter(p => p.status === 'active').length
 
   const visible = useMemo(() => {
@@ -88,7 +83,6 @@ export default function Products() {
     }
     if (filter === 'active') rows = rows.filter(({ p }) => p.status === 'active')
     if (filter === 'paused') rows = rows.filter(({ p }) => p.status === 'paused')
-    if (filter === 'low') rows = rows.filter(({ r }) => r.margin < marginSettings.threshold)
     const key = sort.key
     return [...rows].sort((a, b) => {
       const av = key === 'name' ? a.p.name : key === 'price' ? a.p.price : key === 'sold' ? a.p.sold : a.r[key]
@@ -96,7 +90,7 @@ export default function Products() {
       if (typeof av === 'string' && typeof bv === 'string') return av.localeCompare(bv, 'ru') * sort.dir
       return ((av as number) - (bv as number)) * sort.dir
     })
-  }, [enriched, query, filter, sort, marginSettings.threshold])
+  }, [enriched, query, filter, sort])
 
   const doSort = (key: SortKey) => setSort(prev => prev.key === key ? { key, dir: (prev.dir * -1) as 1 | -1 } : { key, dir: -1 })
 
@@ -115,7 +109,7 @@ export default function Products() {
     const rows = [
       cols.map(k => METRIC_LABELS[k] || k),
       ...enriched.map(({ p, r }) => cols.map(k => {
-        const value = k === 'revenue' ? r.revenue : k === 'profit' ? r.profit : k === 'margin' ? pct(r.margin) : (p as unknown as Record<string, unknown>)[k]
+        const value = k === 'revenue' ? r.revenue : k === 'profit' ? r.profit : (p as unknown as Record<string, unknown>)[k]
         return String(value ?? '')
       })),
     ]
@@ -151,7 +145,7 @@ export default function Products() {
   const headers: { key: SortKey; label: string; align?: string }[] = [
     { key: 'name', label: 'Товар' }, { key: 'price', label: 'Цена', align: 'right' },
     { key: 'sold', label: 'Продано', align: 'right' }, { key: 'revenue', label: 'Выручка', align: 'right' },
-    { key: 'profit', label: 'Прибыль', align: 'right' }, { key: 'margin', label: 'Маржа', align: 'right' },
+    { key: 'profit', label: 'Прибыль', align: 'right' },
   ]
 
   return (
@@ -172,17 +166,6 @@ export default function Products() {
         <div className="flex items-center gap-2 rounded-xl bg-[var(--cb-well)] px-4 py-3 text-[12.5px]">
           <Bell size={15} /><span className="flex-1">{notice}</span>
           <button onClick={() => setNotice(null)} className="text-[var(--cb-faint)]"><X size={15} /></button>
-        </div>
-      )}
-
-      {marginSettings.enabled && lowCount > 0 && (
-        <div className="flex flex-wrap items-center gap-3 rounded-xl border border-[var(--cb-down)]/30 bg-[var(--cb-down-soft)] px-4 py-3 text-[12.5px] text-[var(--cb-down)]">
-          <span className="grid h-8 w-8 flex-none place-items-center rounded-full bg-[var(--cb-down)]/15"><Bell size={16} /></span>
-          <div className="min-w-0 flex-1">
-            <p className="font-bold">Падение маржи: {lowCount} товаров ниже {marginSettings.threshold}%</p>
-            <p className="mt-0.5 text-[11.5px] opacity-80">Проверьте цену, себестоимость, комиссию и расходы на доставку и рекламу.</p>
-          </div>
-          <button onClick={() => setFilter('low')} className="cb-btn !h-8 !px-3 !text-[11.5px]"><AlertTriangle size={13} /> Показать товары</button>
         </div>
       )}
 
@@ -252,8 +235,8 @@ export default function Products() {
         {[
           { icon: Package, label: 'Всего товаров', value: num(products.length), color: '#a1a1aa' },
           { icon: CircleCheck, label: 'Активных', value: num(activeCount), color: '#86efac' },
-          { icon: TrendingUp, label: 'Средняя маржа', value: pct(enriched.length ? enriched.reduce((s, x) => s + x.r.margin, 0) / enriched.length : 0), color: '#a1a1aa' },
-          { icon: AlertTriangle, label: `Маржа < ${marginSettings.threshold}%`, value: num(lowCount), color: '#fca5a5' },
+          { icon: CircleCheck, label: 'Выручка', value: money(enriched.reduce((s, x) => s + x.r.revenue, 0)), color: '#86efac' },
+          { icon: Package, label: 'Прибыль', value: money(enriched.reduce((s, x) => s + x.r.profit, 0)), color: '#a1a1aa' },
         ].map(s => {
           const Icon = s.icon
           return (
@@ -275,7 +258,7 @@ export default function Products() {
           </label>
           <div className="flex items-center gap-2 ml-auto">
             <Filter size={15} className="text-[var(--cb-faint)]" />
-            {([['all', 'Все'], ['active', 'Активные'], ['paused', 'Пауза'], ['low', 'Низкая маржа']] as [FilterMode, string][]).map(([id, label]) => (
+            {([['all', 'Все'], ['active', 'Активные'], ['paused', 'Пауза']] as [FilterMode, string][]).map(([id, label]) => (
               <button key={id} onClick={() => setFilter(id)}
                 className={`px-3 py-1.5 rounded-lg text-[12px] font-semibold transition-colors ${filter === id ? 'bg-[var(--cb-pill)] text-[var(--cb-on-pill)]' : 'bg-[var(--cb-well)] text-[var(--cb-faint)] hover:text-white'}`}>
                 {label}
@@ -318,7 +301,6 @@ export default function Products() {
                     <td className="text-right px-4 py-3 text-[var(--cb-muted)]">{p.sold} шт</td>
                     <td className="text-right px-4 py-3 font-semibold">{money(r.revenue)}</td>
                     <td className={`text-right px-4 py-3 font-bold ${r.profit < 0 ? 'trend-down' : 'trend-up'}`}>{money(r.profit)}</td>
-                    <td className="text-right px-4 py-3"><span className={`chip ${r.margin >= 20 ? 'chip-green' : r.margin >= marginSettings.threshold ? 'chip-gray' : 'chip-red'}`}>{pct(r.margin)}</span></td>
                     <td className="text-right px-4 py-3"><span className={`chip ${p.status === 'active' ? 'chip-green' : 'chip-gray'}`}>{p.status === 'active' ? <CircleCheck size={12} /> : <PauseCircle size={12} />}{p.status === 'active' ? 'Активен' : 'Пауза'}</span></td>
                     <td className="px-2 py-3"><button onClick={() => removeProduct(p.id)} className="text-[var(--cb-faint)] hover:text-[var(--cb-down)]"><Trash2 size={15} /></button></td>
                   </tr>

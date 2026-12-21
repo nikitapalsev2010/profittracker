@@ -52,7 +52,6 @@ export interface CorbelData {
   revenueDelta: number;
   profit: number;
   costs: number;
-  margin: number;
   units: number;
   unitsDelta: number;
   conversion: number;
@@ -73,7 +72,7 @@ const ZERO_MONTHS = Array.from({ length: 12 }, () => 0);
 
 export const emptyCorbelData: CorbelData = {
   activeSales: 0, activeDelta: 0,
-  revenue: 0, revenueDelta: 0, profit: 0, costs: 0, margin: 0,
+  revenue: 0, revenueDelta: 0, profit: 0, costs: 0,
   units: 0, unitsDelta: 0,
   conversion: 0, conversionDelta: 0,
   score: 0, scoreDelta: 0,
@@ -316,7 +315,7 @@ function Equaliser() {
 }
 
 /* ── простая прибыль за месяц ─────────────────────────────────────────── */
-function ProfitPanel({ profit, costs, margin }: { profit: number; costs: number; margin: number }) {
+function ProfitPanel({ profit, costs, sold }: { profit: number; costs: number; sold: number }) {
   return <div className="flex h-full flex-col justify-center gap-4">
     <div>
       <p className="cb-muted text-[12.5px] font-semibold">Прибыль за месяц</p>
@@ -330,8 +329,8 @@ function ProfitPanel({ profit, costs, margin }: { profit: number; costs: number;
         <p className="mt-1 text-[18px] font-bold"><Count value={costs} format={money} duration={1.2} /></p>
       </div>
       <div className="cb-well rounded-xl p-3">
-        <p className="cb-faint text-[11.5px]">Маржа</p>
-        <p className="mt-1 text-[18px] font-bold"><Count value={margin} format={(n) => pct(n, 1)} duration={1.2} /></p>
+        <p className="cb-faint text-[11.5px]">Продано товаров</p>
+        <p className="mt-1 text-[18px] font-bold"><Count value={sold} format={num} duration={1.2} /></p>
       </div>
     </div>
   </div>;
@@ -425,7 +424,7 @@ function KpiTile({ i, tone, label, tip, value, format, delta, points, children, 
   return <motion.article className={`cb-tile cb-${tone} flex min-h-0 min-w-0 flex-col gap-3 px-5 pb-4 pt-[18px] max-sm:min-h-[156px] max-sm:gap-2.5 max-sm:p-4`}
     initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, ease: BACK, delay: 0.27 + i * 0.08 }}
     whileHover={{ y: -3, transition: { duration: 0.45, ease: BACK } }}>
-    <h2 className="cb-muted flex items-center gap-1 text-[12.5px] font-semibold max-sm:text-[12px]">{label} <InfoDot title={label} text={tip} /></h2>
+    <h2 className="flex items-center gap-1 text-[12.5px] font-semibold text-white max-sm:text-[12px]">{label} <InfoDot title={label} text={tip} /></h2>
     <div className="flex min-h-[60px] flex-1 items-end justify-between gap-3">
       <div className="grid min-w-0 gap-2">
         <p className="whitespace-nowrap text-[26px] font-semibold leading-[1.1] max-sm:text-[23px]"><Count value={value} format={format} duration={1.3} delay={0.45} /></p>
@@ -465,14 +464,14 @@ export function CorbelDashboardContent({ data, className = "" }: { data?: Corbel
         <KpiTile onMore={() => setDetail("Затраты")} i={2} tone="mint" label="Затраты" tip="Сколько ушло на закупку и доставку товаров за месяц." value={d.costs} format={money} delta={0}>
           <MiniRing share={revenue > 0 ? Math.min(1, d.costs / revenue) : 0} />
         </KpiTile>
-        <KpiTile onMore={() => setDetail("Маржа")} i={3} tone="mint" label="Маржа" tip="Сколько процентов от выручки остаётся прибылью. Чем выше, тем лучше." value={d.margin} format={(n) => pct(n, 1)} delta={0} points>
+        <KpiTile onMore={() => setDetail("Продано")} i={3} tone="mint" label="Продано" tip="Сколько единиц товара продано по вашим объявлениям." value={d.units} format={num} delta={0}>
           <Equaliser />
         </KpiTile>
       </section>
       <motion.section aria-label="Сколько вы заработали" className="cb-ocean col-span-12 flex min-h-0 flex-col gap-2 p-4 max-xl:min-h-[310px] max-sm:p-5 @[1100px]:col-span-4"
         initial={{ opacity: 0, y: 26 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9, ease: EXPO, delay: 0.18 }}>
-        <header className="mb-3.5 flex min-h-8 items-center"><h2 className="flex items-center gap-1.5 text-[15px] font-semibold">Сколько вы заработали <InfoDot title="Сколько вы заработали" text="Прибыль за месяц = выручка минус закупка и доставка. Маржа показывает, какая часть выручки остаётся вам." /></h2></header>
-        <ProfitPanel profit={d.profit} costs={d.costs} margin={d.margin} />
+        <header className="mb-3.5 flex min-h-8 items-center"><h2 className="flex items-center gap-1.5 text-[15px] font-semibold">Сколько вы заработали <InfoDot title="Сколько вы заработали" text="Прибыль за месяц = выручка минус закупка и доставка." /></h2></header>
+        <ProfitPanel profit={d.profit} costs={d.costs} sold={d.units} />
       </motion.section>
       <motion.section aria-label="Выручка" className="cb-pane col-span-12 flex min-h-0 flex-col p-5 max-sm:p-4 @[1100px]:col-span-8"
         initial={{ opacity: 0, y: 26 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9, ease: EXPO, delay: 0.25 }}>
@@ -495,8 +494,8 @@ export function CorbelDashboardContent({ data, className = "" }: { data?: Corbel
             </header>
             <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
               {[
-                { k: "Текущее значение", v: detail === "Маржа" ? pct(d.margin, 1) : detail === "Прибыль" ? money(d.profit) : detail === "Затраты" ? money(d.costs) : money(revenue) },
-                { k: "Изменение", v: detail === "Маржа" || detail === "Прибыль" || detail === "Затраты" ? "—" : pct(d.revenueDelta, 1) },
+                { k: "Текущее значение", v: detail === "Продано" ? num(d.units) : detail === "Прибыль" ? money(d.profit) : detail === "Затраты" ? money(d.costs) : money(revenue) },
+                { k: "Изменение", v: detail === "Продано" || detail === "Прибыль" || detail === "Затраты" ? "—" : pct(d.revenueDelta, 1) },
                 { k: "За месяцев", v: String(d.monthlyRevenue.length) },
                 { k: "Источник", v: "Данные приложения" },
               ].map(x => (
@@ -506,7 +505,7 @@ export function CorbelDashboardContent({ data, className = "" }: { data?: Corbel
                 </div>
               ))}
             </div>
-            <p className="cb-faint mt-4 text-[12.5px]">{detail === "Прибыль" ? "Выручка минус закупка и доставка — то, что остаётся вам." : detail === "Затраты" ? "Деньги, потраченные на закупку товаров и доставку." : detail === "Маржа" ? "Какая часть выручки остаётся прибылью." : "Все деньги, полученные за продажи товаров за месяц."}</p>
+            <p className="cb-faint mt-4 text-[12.5px]">{detail === "Прибыль" ? "Выручка минус закупка и доставка — то, что остаётся вам." : detail === "Затраты" ? "Деньги, потраченные на закупку товаров и доставку." : "Все деньги, полученные за продажи товаров за месяц."}</p>
           </motion.section>
         )}
       </AnimatePresence>

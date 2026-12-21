@@ -14,7 +14,6 @@ export default function Dashboard() {
     const profit = rows.reduce((s, x) => s + x.r.profit, 0)
     const costs = rows.reduce((s, x) => s + x.r.totalCosts, 0)
     const sold = products.reduce((s, p) => s + p.sold, 0)
-    const margin = revenue > 0 ? (profit / revenue) * 100 : 0
 
     const monthlyRevenue = Array.from({ length: 12 }, () => 0)
     monthlyRevenue[11] = revenue
@@ -26,12 +25,11 @@ export default function Dashboard() {
       revenueDelta: 0,
       profit,
       costs,
-      margin,
       units: sold,
       unitsDelta: 0,
       conversion: 0,
       conversionDelta: 0,
-      score: Math.min(100, Math.max(0, Math.round(margin * 4))),
+      score: 0,
       scoreDelta: 0,
       note: ['Данные по вашим товарам', 'Прибыль рассчитана по добавленным объявлениям Avito'],
       monthlyRevenue,

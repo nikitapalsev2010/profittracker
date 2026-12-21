@@ -17,10 +17,8 @@ export type UnitResult = {
   returns: number
   totalCosts: number
   profit: number
-  margin: number
   roi: number
   perUnitProfit: number
-  perUnitMargin: number
 }
 
 /**
@@ -39,10 +37,8 @@ export function calculateUnit(i: UnitInput): UnitResult {
 
   const totalCosts = commission + cogs + delivery + ads + returns
   const profit = revenue - totalCosts
-  const margin = revenue > 0 ? (profit / revenue) * 100 : 0
   const roi = totalCosts > 0 ? (profit / totalCosts) * 100 : 0
   const perUnitProfit = q > 0 ? profit / q : profit
-  const perUnitMargin = i.price > 0 ? (perUnitProfit / i.price) * 100 : 0
 
-  return { revenue, commission, cogs, delivery, ads, returns, totalCosts, profit, margin, roi, perUnitProfit, perUnitMargin }
+  return { revenue, commission, cogs, delivery, ads, returns, totalCosts, profit, roi, perUnitProfit }
 }
